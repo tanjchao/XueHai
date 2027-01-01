@@ -21,7 +21,15 @@ header,footer{display:flex;justify-content:space-between;align-items:center;gap:
 @media(max-aspect-ratio:1/1){#opening{background-size:auto 65%;background-position:left bottom}#opening:before{content:"";position:absolute;inset:0;background:linear-gradient(#f7ead2 0 36%,#f7ead200 64%)}#verse{inset:11% 6% 41% 10%}#startbar{left:0;right:0;bottom:max(3%,env(safe-area-inset-bottom));background:#fff4dcea;padding:12px 0}#mast{left:6%}#mast small{display:inline;margin-left:10px;font-size:13px}#reading{inset:4% 5%}#stage{background-position:left center}}
 @media(max-width:600px){#startbar button{font-size:16px;padding:8px 14px}#startbar small{font-size:13px}#mast small{display:block;margin:0}#tools{font-size:15px;padding:9px}.line{gap:6px}.line button{padding:5px 9px}#reading{inset:max(3%,env(safe-area-inset-top)) 4% max(3%,env(safe-area-inset-bottom))}header,footer{letter-spacing:.02em}}
 @media(max-height:550px) and (orientation:landscape){#verse{inset:5% 8% 23% 34%}#startbar{bottom:2%}#startbar button{font-size:15px;padding:5px 12px}#startbar small{display:none}#reading{gap:5px}header,footer{padding:1px}#return{font-size:13px}}
-@media(min-aspect-ratio:1001/1000){#mast{left:31%;top:8%;writing-mode:vertical-rl;letter-spacing:.25em;font-size:clamp(15px,2.3vw,32px)}#mast small{margin:5px 4px 0 0}#opening{background-size:100% 100%}}
+@media(min-aspect-ratio:1001/1000){#mast{left:31%;top:8%;writing-mode:vertical-rl;letter-spacing:.25em;font-size:clamp(15px,2.3vw,32px)}#mast small{margin:5px 4px 0 0}#opening{background-size:auto 100%;background-position:left center}
+#opening:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 121vh,#f7ead2 159vh);background:linear-gradient(to right,transparent 121dvh,#f7ead2 159dvh)}
+#mast{left:calc(10% + 31vh);left:calc(10% + 31dvh)}
+}
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:4/3){
+#mast{left:4%;top:2%;writing-mode:horizontal-tb}#mast small{display:inline;margin-left:9px}
+#verse{left:46%;right:2%}
+}
+@media(min-aspect-ratio:2/1){#verse{left:35%}#startbar{left:32%}}
 @media(max-aspect-ratio:1/1){#opening:before{background:linear-gradient(#f7ead2 0 37%,#f7ead2aa 51%,#f7ead200 63%)}#verse{inset:9% 5% 44% 13%}}
 #tools button,#tools select{font-family:inherit} body{overscroll-behavior:none}
 </style></head><body>
