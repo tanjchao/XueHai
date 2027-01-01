@@ -22,7 +22,7 @@ body:has(#reader[hidden]) header{display:none}
 
 /* 隨文演武 */
 
-.ink-move{float:right;width:min(40%,260px);margin:.4em 0 1.25em 1.5em;scroll-margin-top:95px;break-inside:avoid}
+.ink-move{clear:right;float:right;width:min(40%,260px);margin:.4em 0 1.25em 1.5em;scroll-margin-top:95px;break-inside:avoid}
 .ink-move button{display:block;width:100%;padding:5px;border:1px solid var(--gold);background:var(--paper);color:var(--ink);touch-action:manipulation}
 .ink-move img{width:100%;height:auto;aspect-ratio:1;display:block;filter:sepia(.1)}
 .ink-move .caption{display:flex;justify-content:space-between;align-items:center;padding:10px 5px 6px;gap:4px;font-size:17px;letter-spacing:.12em}
@@ -33,19 +33,104 @@ body:has(#reader[hidden]) header{display:none}
 #body{display:flow-root}
 @media(max-width:740px){.ink-move{float:none;width:min(90%,312px);margin:1.5em auto}}
 @media print{.ink-move small,header,.tools,.pager,#progress{display:none!important}.ink-move{width:55mm;float:right;margin:0 0 1em 1em}.ink-move .caption{justify-content:center}}
-</style></head><body><div id="progress"></div><header><b>血海沉仇</b><nav><button onclick="home()">首頁・目錄</button><button onclick="toggleTheme()">日／夜</button></nav></header><main><section id="home"><div class="hero"><img class="cover" src="cover.webp" alt="血海沉仇，半戎生著。水墨群山間，持劍俠客立於絕壁。"><div class="cover-nav"><button aria-label="首頁" onclick="home()"><img src="home.png" alt="首頁"></button><button aria-label="章回目錄" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})"><img src="toc.png" alt="章回目錄"></button></div><button class="cover-open" aria-label="開卷閱讀" onclick="openChapter(0)">開卷閱讀 ›</button></div><div class="cover-actions"><button class="primary" onclick="openChapter(0)">開卷閱讀</button><button onclick="resumeReading()">繼續閱讀</button></div><div class="intro"><h2>卷首</h2><p>父親生前留下的武俠小說手稿，經電子化與校對，於此整理保存，供讀者閱讀。</p><p class="note">網站 V1.4・原稿 V1.2 校訂版｜公開現存第一回至第二十四回。原稿未辨識文字及校對標記暫予保留。</p></div><h2>章回目錄</h2><div class="toc" id="toc"></div><p class="note">原著未完，現存手稿止於第二十四回；第七集第十四頁因潮濕難辨，原稿缺文暫予保留，不另續寫。</p></section><article id="reader" class="reader" hidden><div class="tools"><button onclick="home()">返回目錄</button><div><button onclick="font(-2)">字－</button> <button onclick="font(2)">字＋</button></div></div><h2 id="chapterTitle"></h2><div id="body"></div><div class="pager"><button id="prev" onclick="openChapter(current-1)">上一回</button><button onclick="home()">目錄</button><button id="next" onclick="openChapter(current+1)">下一回</button></div></article></main><footer>《血海沉仇》｜半戎生 著・手稿數位典藏・網站 V1.4</footer><script src="chapters.js?v=1.2"></script><script>
+</style></head><body><div id="progress"></div><header><b>血海沉仇</b><nav><button onclick="home()">首頁・目錄</button><button onclick="toggleTheme()">日／夜</button></nav></header><main><section id="home"><div class="hero"><img class="cover" src="cover.webp" alt="血海沉仇，半戎生著。水墨群山間，持劍俠客立於絕壁。"><div class="cover-nav"><button aria-label="首頁" onclick="home()"><img src="home.png" alt="首頁"></button><button aria-label="章回目錄" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})"><img src="toc.png" alt="章回目錄"></button></div><button class="cover-open" aria-label="開卷閱讀" onclick="openChapter(0)">開卷閱讀 ›</button></div><div class="cover-actions"><button class="primary" onclick="openChapter(0)">開卷閱讀</button><button onclick="resumeReading()">繼續閱讀</button></div><div class="intro"><h2>卷首</h2><p>父親生前留下的武俠小說手稿，經電子化與校對，於此整理保存，供讀者閱讀。</p><p class="note">網站 V1.5・原稿 V1.2 校訂版｜公開現存第一回至第二十四回。原稿未辨識文字及校對標記暫予保留。</p></div><h2>章回目錄</h2><div class="toc" id="toc"></div><p class="note">原著未完，現存手稿止於第二十四回；第七集第十四頁因潮濕難辨，原稿缺文暫予保留，不另續寫。</p></section><article id="reader" class="reader" hidden><div class="tools"><button onclick="home()">返回目錄</button><div><button onclick="font(-2)">字－</button> <button onclick="font(2)">字＋</button></div></div><h2 id="chapterTitle"></h2><div id="body"></div><div class="pager"><button id="prev" onclick="openChapter(current-1)">上一回</button><button onclick="home()">目錄</button><button id="next" onclick="openChapter(current+1)">下一回</button></div></article></main><footer>《血海沉仇》｜半戎生 著・手稿數位典藏・網站 V1.5</footer><script src="chapters.js?v=1.2"></script><script>
 
 const martialScenes=[
-  {chapter:3, key:'wind', name:'紫絮飄風', anchor:'方青並不立即還招', duration:3440, alt:'方青旋身避開桑天樑的摺扇，救起屈如風'},
-  {chapter:6, key:'orchid', name:'蘭花幻影掌', anchor:'華碧玉面對方青，不敢絲毫大意', duration:7140, alt:'華碧玉連施四掌，掌影映月，雙蘭並蒂綻放'},
-  {chapter:7, key:'thunder', name:'九天雷動', anchor:'「九天雷動！」', duration:6740, alt:'方青幻出九道身影，十八條手臂壓向胖瘦雙煞'}
+  {
+    "chapter": 3,
+    "key": "wind",
+    "name": "紫絮飄風",
+    "anchor": "方青並不立即還招",
+    "duration": 3440,
+    "alt": "方青旋身避開桑天樑的摺扇，救起屈如風"
+  },
+  {
+    "chapter": 6,
+    "key": "orchid",
+    "name": "蘭花幻影掌",
+    "anchor": "華碧玉面對方青，不敢絲毫大意",
+    "duration": 7140,
+    "alt": "華碧玉連施四掌，掌影映月，雙蘭並蒂綻放"
+  },
+  {
+    "chapter": 7,
+    "key": "thunder",
+    "name": "九天雷動",
+    "anchor": "「九天雷動！」",
+    "duration": 6740,
+    "alt": "方青幻出九道身影，十八條手臂壓向胖瘦雙煞"
+  },
+  {
+    "chapter": 6,
+    "key": "whirl",
+    "name": "天風魔影",
+    "anchor": "二人身形越轉越快，裹起一股激盪氣",
+    "duration": 7200,
+    "alt": "胖瘦雙煞疾旋合圍，方青守在風眼之中"
+  },
+  {
+    "chapter": 1,
+    "key": "brook",
+    "name": "玄元清炁",
+    "anchor": "心念一起，右掌微揚，「玄元清炁」",
+    "duration": 7120,
+    "alt": "青兒運勁攝魚，白猿躍起撈魚"
+  },
+  {
+    "chapter": 6,
+    "key": "cloud",
+    "name": "流雲飛袖",
+    "anchor": "方青含笑不答，閃身讓過攻來掌指，",
+    "duration": 6150,
+    "alt": "方青右手反扣瘦煞腕脈，左袖掃退胖煞"
+  },
+  {
+    "chapter": 6,
+    "key": "bamboo",
+    "name": "竹影搖紅",
+    "anchor": "宗保仍不還手，僅憑著一套「竹影搖",
+    "duration": 6160,
+    "alt": "宗保赤足騰挪，閃避華碧玉連環掌勢"
+  },
+  {
+    "chapter": 8,
+    "key": "spin",
+    "name": "迴旋功",
+    "anchor": "他身子 急速的轉動，已無法分辨前",
+    "duration": 6480,
+    "alt": "刁卓急旋，八臂掌影逼開藍子都"
+  },
+  {
+    "chapter": 8,
+    "key": "shadow",
+    "name": "隨形附影",
+    "anchor": "他快！藍袍壯漢更快！藍影一閃，人",
+    "duration": 6350,
+    "alt": "藍子都繞至刁卓背後，使他一掌落空"
+  },
+  {
+    "chapter": 16,
+    "key": "storm",
+    "name": "雷雨四合",
+    "anchor": "僅見兩隻白袖左右各劃一個半弧，掌",
+    "duration": 6750,
+    "alt": "方青雙袖劃弧，掌風如雨壓向十二地支"
+  }
 ];
 let clearScene=()=>{};
 function mountScene(chapter){
-  const scene=martialScenes.find(s=>s.chapter===chapter);
-  if(!scene)return;
-  const paragraph=Array.from($('body').children).find(p=>p.textContent.startsWith(scene.anchor));
-  if(!paragraph)return;
+  const paragraphs=Array.from($('body').querySelectorAll('p'));
+  const cleanup=[];
+  for(const scene of martialScenes.filter(s=>s.chapter===chapter)){
+    const hits=paragraphs.filter(p=>p.textContent.startsWith(scene.anchor));
+    if(hits.length!==1){console.warn('演武段落待核對',scene.name);continue}
+    let after=hits[0];
+    while(after.nextElementSibling?.classList.contains('ink-move'))after=after.nextElementSibling;
+    cleanup.push(attachScene(scene,after));
+  }
+  clearScene=()=>{for(const dispose of cleanup)dispose();clearScene=()=>{}};
+}
+function attachScene(scene,paragraph){
   const figure=document.createElement('figure');
   figure.className='ink-move';
   figure.id='move-'+scene.key;
@@ -80,7 +165,7 @@ function mountScene(chapter){
     controller=new AbortController();
     try{
       if(!blob){
-        const res=await fetch(src+'.gif?v=1.4',{signal:controller.signal});
+        const res=await fetch(src+'.gif',{signal:controller.signal});
         if(!res.ok)throw Error('GIF '+res.status);
         blob=await res.blob();
       }
@@ -90,15 +175,21 @@ function mountScene(chapter){
       img.onerror=failed;
       img.onload=()=>{
         state('playing','演武中');
-        timer=setTimeout(()=>state('finished','↻ 點圖重播'),scene.duration);
+        img.onload=null;
+        const end=new Image();
+        end.src=src+'-end.gif';
+        timer=setTimeout(()=>{
+          if(end.complete && end.naturalWidth){img.onerror=null;img.src=end.src}
+          state('finished','↻ 點圖重播');
+        },scene.duration+120);
       };
       img.src=url;
     }catch(e){if(e.name!=='AbortError')failed()}
   };
   paragraph.after(figure);
-  clearScene=()=>{reset();blob=null;clearScene=()=>{}};
+  return ()=>{reset();button.onclick=null;blob=null;figure.remove()};
 }
 
-let current=-1,size=21;const $=id=>document.getElementById(id);function get(k){try{return localStorage.getItem(k)}catch{return null}}function set(k,v){try{localStorage.setItem(k,v)}catch{}}CHAPTERS.forEach((c,i)=>{let b=document.createElement('button');b.textContent=c.title;let s=document.createElement('small');s.textContent='開卷閱讀';b.append(s);b.onclick=()=>openChapter(i);$('toc').append(b)});function render(i,y=0){if(!CHAPTERS[i])return;clearScene();current=i;$('home').hidden=true;$('reader').hidden=false;$('chapterTitle').textContent=CHAPTERS[i].title;$('body').replaceChildren(...CHAPTERS[i].body.map(t=>{let p=document.createElement('p');p.textContent=t;return p}));mountScene(i+1);$('prev').disabled=i===0;$('next').disabled=i===CHAPTERS.length-1;set('xuehai-chapter',i);window.scrollTo(0,y)}function openChapter(i){if(!CHAPTERS[i])return;location.hash='chapter-'+(i+1);render(i)}function home(){clearScene();current=-1;location.hash='home';$('home').hidden=false;$('reader').hidden=true;window.scrollTo(0,0)}function resumeReading(){let i=Number(get('xuehai-chapter')||0),y=Number(get('xuehai-scroll')||0);location.hash='chapter-'+(i+1);render(i,y)}function font(d){size=Math.max(16,Math.min(34,size+d));document.documentElement.style.setProperty('--size',size+'px');set('xuehai-size',size)}function toggleTheme(){document.body.classList.toggle('dark');set('xuehai-theme',document.body.classList.contains('dark')?'dark':'light')}function route(){let m=location.hash.match(/^#chapter-(\d+)(?:-(wind|orchid|thunder))?$/);if(m&&CHAPTERS[+m[1]-1]){if(current!==+m[1]-1)render(+m[1]-1);if(m[2])$('move-'+m[2])?.scrollIntoView({block:'center'})}else if(current!==-1)home()}window.addEventListener('hashchange',route);window.addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?scrollY/max*100:0)+'%';if(current>=0)set('xuehai-scroll',scrollY)});size=Number(get('xuehai-size'))||21;font(0);if(get('xuehai-theme')==='dark')document.body.classList.add('dark');route();</script></body></html>
+let current=-1,size=21;const $=id=>document.getElementById(id);function get(k){try{return localStorage.getItem(k)}catch{return null}}function set(k,v){try{localStorage.setItem(k,v)}catch{}}CHAPTERS.forEach((c,i)=>{let b=document.createElement('button');b.textContent=c.title;let s=document.createElement('small');s.textContent='開卷閱讀';b.append(s);b.onclick=()=>openChapter(i);$('toc').append(b)});function render(i,y=0){if(!CHAPTERS[i])return;clearScene();current=i;$('home').hidden=true;$('reader').hidden=false;$('chapterTitle').textContent=CHAPTERS[i].title;$('body').replaceChildren(...CHAPTERS[i].body.map(t=>{let p=document.createElement('p');p.textContent=t;return p}));mountScene(i+1);$('prev').disabled=i===0;$('next').disabled=i===CHAPTERS.length-1;set('xuehai-chapter',i);window.scrollTo(0,y)}function openChapter(i){if(!CHAPTERS[i])return;location.hash='chapter-'+(i+1);render(i)}function home(){clearScene();current=-1;location.hash='home';$('home').hidden=false;$('reader').hidden=true;window.scrollTo(0,0)}function resumeReading(){let i=Number(get('xuehai-chapter')||0),y=Number(get('xuehai-scroll')||0);location.hash='chapter-'+(i+1);render(i,y)}function font(d){size=Math.max(16,Math.min(34,size+d));document.documentElement.style.setProperty('--size',size+'px');set('xuehai-size',size)}function toggleTheme(){document.body.classList.toggle('dark');set('xuehai-theme',document.body.classList.contains('dark')?'dark':'light')}function route(){let m=location.hash.match(/^#chapter-(\d+)(?:-([a-z0-9-]+))?$/);if(m&&CHAPTERS[+m[1]-1]){if(current!==+m[1]-1)render(+m[1]-1);if(m[2]&&martialScenes.some(s=>s.chapter===+m[1]&&s.key===m[2]))$('move-'+m[2])?.scrollIntoView({block:'center'})}else if(current!==-1)home()}window.addEventListener('hashchange',route);window.addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?scrollY/max*100:0)+'%';if(current>=0)set('xuehai-scroll',scrollY)});size=Number(get('xuehai-size'))||21;font(0);if(get('xuehai-theme')==='dark')document.body.classList.add('dark');route();</script></body></html>
 
 
