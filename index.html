@@ -41,166 +41,16 @@ body:has(#reader[hidden]) header{display:none}
 .ink-move button{max-width:100%}
 @media(max-width:740px){.ink-pair .caption{display:grid;justify-items:center;font-size:clamp(14px,4vw,17px);gap:3px;letter-spacing:.03em}.ink-pair small{font-size:13px}.ink-pair .ink-move{width:48%}.ink-pair button{padding:3px}}
 @media(min-width:741px){.ink-move+p{min-height:1px}.ink-move{max-width:246px}}
-</style></head><body><div id="progress"></div><header><b>血海沉仇</b><nav><button onclick="home()">首頁・目錄</button><button onclick="toggleTheme()">日／夜</button></nav></header><main><section id="home"><div class="hero"><img class="cover" src="cover.webp" alt="血海沉仇，半戎生著。水墨群山間，持劍俠客立於絕壁。"><div class="cover-nav"><button aria-label="首頁" onclick="home()"><img src="home.png" alt="首頁"></button><button aria-label="章回目錄" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})"><img src="toc.png" alt="章回目錄"></button></div><button class="cover-open" aria-label="開卷閱讀" onclick="openChapter(0)">開卷閱讀 ›</button></div><div class="cover-actions"><button class="primary" onclick="openChapter(0)">開卷閱讀</button><button onclick="resumeReading()">繼續閱讀</button></div><div class="intro"><h2>卷首</h2><p>父親生前留下的武俠小說手稿，經電子化與校對，於此整理保存，供讀者閱讀。</p><p class="note">網站 V1.6・原稿 V1.2 校訂版｜公開現存第一回至第二十四回。原稿未辨識文字及校對標記暫予保留。</p></div><h2>章回目錄</h2><div class="toc" id="toc"></div><p class="note">原著未完，現存手稿止於第二十四回；第七集第十四頁因潮濕難辨，原稿缺文暫予保留，不另續寫。</p></section><article id="reader" class="reader" hidden><div class="tools"><button onclick="home()">返回目錄</button><div><button onclick="font(-2)">字－</button> <button onclick="font(2)">字＋</button></div></div><h2 id="chapterTitle"></h2><div id="body"></div><div class="pager"><button id="prev" onclick="openChapter(current-1)">上一回</button><button onclick="home()">目錄</button><button id="next" onclick="openChapter(current+1)">下一回</button></div></article></main><footer>《血海沉仇》｜半戎生 著・手稿數位典藏・網站 V1.6</footer><script src="chapters.js?v=1.2"></script><script>
 
-const martialScenes=[
-  {
-    "chapter": 3,
-    "key": "wind",
-    "name": "紫絮飄風",
-    "anchor": "方青並不立即還招",
-    "duration": 3440,
-    "alt": "方青旋身避開桑天樑的摺扇，救起屈如風"
-  },
-  {
-    "chapter": 6,
-    "key": "orchid",
-    "name": "蘭花幻影掌",
-    "anchor": "華碧玉面對方青，不敢絲毫大意",
-    "duration": 7140,
-    "alt": "華碧玉連施四掌，掌影映月，雙蘭並蒂綻放"
-  },
-  {
-    "chapter": 7,
-    "key": "thunder",
-    "name": "九天雷動",
-    "anchor": "「九天雷動！」",
-    "duration": 6740,
-    "alt": "方青幻出九道身影，十八條手臂壓向胖瘦雙煞"
-  },
-  {
-    "chapter": 6,
-    "key": "whirl",
-    "name": "天風魔影",
-    "anchor": "二人身形越轉越快，裹起一股激盪氣",
-    "duration": 7200,
-    "alt": "胖瘦雙煞疾旋合圍，方青守在風眼之中"
-  },
-  {
-    "chapter": 1,
-    "key": "brook",
-    "name": "玄元清炁",
-    "anchor": "心念一起，右掌微揚，「玄元清炁」",
-    "duration": 7120,
-    "alt": "青兒運勁攝魚，白猿躍起撈魚"
-  },
-  {
-    "chapter": 6,
-    "key": "cloud",
-    "name": "流雲飛袖",
-    "anchor": "方青含笑不答，閃身讓過攻來掌指，",
-    "duration": 6150,
-    "alt": "方青右手反扣瘦煞腕脈，左袖掃退胖煞"
-  },
-  {
-    "chapter": 6,
-    "key": "bamboo",
-    "name": "竹影搖紅",
-    "anchor": "宗保仍不還手，僅憑著一套「竹影搖",
-    "duration": 6160,
-    "alt": "宗保赤足騰挪，閃避華碧玉連環掌勢"
-  },
-  {
-    "chapter": 8,
-    "key": "spin",
-    "name": "迴旋功",
-    "anchor": "他身子 急速的轉動，已無法分辨前",
-    "duration": 6480,
-    "alt": "刁卓急旋，八臂掌影逼開藍子都"
-  },
-  {
-    "chapter": 8,
-    "key": "shadow",
-    "name": "隨形附影",
-    "anchor": "他快！藍袍壯漢更快！藍影一閃，人",
-    "duration": 6350,
-    "alt": "藍子都繞至刁卓背後，使他一掌落空"
-  },
-  {
-    "chapter": 16,
-    "key": "storm",
-    "name": "雷雨四合",
-    "anchor": "僅見兩隻白袖左右各劃一個半弧，掌",
-    "duration": 6750,
-    "alt": "方青雙袖劃弧，掌風如雨壓向十二地支"
-  }
-,
-{"chapter":1,"key":"w022","name":"吸字訣","anchor":"心念一起，右掌微揚，「玄","duration":6500,"alt":"青兒・吸字訣，微揚右掌、勁入溪流、逆流攝魚、水面凝住","slot":0,"last":3},
-{"chapter":1,"key":"w023","name":"千斤墜","anchor":"誰知道這一提氣輕身，與往","duration":6750,"alt":"青兒・千斤墜，洞內飛起、弓身避頂、衝向岩緣、雙足沉定","slot":2,"last":3},
-{"chapter":2,"key":"w024","name":"橫掃千軍","anchor":"紀秀霞心頭狂震，身軀向左","duration":6970,"alt":"紀秀霞・橫掃千軍，怪人撲來、旋身護子、左掌掃腰、肘臂相截","slot":0,"last":1},
-{"chapter":3,"key":"w025","name":"五陰洗髓手","anchor":"胡玉霞瞟了桑天樑一眼，也","duration":6880,"alt":"胡玉霞・五陰洗髓手，逼近傷者、抬臂、指尖將落、喝聲制止","slot":0,"last":5},
-{"chapter":3,"key":"w026","name":"浪裡推舟","anchor":"劍字一落，一招「浪裡推舟","duration":6640,"alt":"胡玉霞・浪裡推舟，持劍欺近、直刺、劍勢如浪、白袖盪劍","slot":2,"last":5},
-{"chapter":3,"key":"w027","name":"巧點鴛鴦","anchor":"劍字一落，一招「浪裡推舟","duration":6690,"alt":"桑天樑・巧點鴛鴦，扇骨起勢、點肩、扇影交錯、塌肩斜避","slot":4,"last":5},
-{"chapter":4,"key":"w031","name":"雙指奪鞭","anchor":"叱聲甫落，一條銀愰愰的馬","duration":6690,"alt":"方青・雙指奪鞭，馬鞭飛至、撤腕、雙指夾鞭、捲腕奪鞭","slot":0,"last":1},
-{"chapter":5,"key":"w032","name":"黑煞手","anchor":"胖煞以「黑煞手」馳名江湖","duration":6510,"alt":"宣丁武・黑煞手，蓄力、黑氣湧掌、掌風壓近、雙臂迎擊","slot":0,"last":9},
-{"chapter":5,"key":"w033","name":"蟻語傳音","anchor":"「姑娘：不可造次出手，你","duration":7180,"alt":"方青・蟻語傳音，低首、細聲離席、傳至耳畔、退至桌邊","slot":2,"last":9},
-{"chapter":5,"key":"w034","name":"隔物導力","anchor":"就在她心浮氣動，一髮千鈞","duration":6970,"alt":"方青・隔物導力，掌勢逼身、桌面傳力、熱力透體、震退胖煞","slot":4,"last":9},
-{"chapter":5,"key":"w035","name":"蛇骨刺","anchor":"驀地：' 方青苦臉一抬，","duration":6770,"alt":"秦不為・蛇骨刺，白芒飛出、暗器逼近、指風相撞、墜落地面","slot":6,"last":9},
-{"chapter":5,"key":"w036","name":"五毒斷魂砂","anchor":"話音未落，一蓬黑煙，對準","duration":6890,"alt":"秦不為・五毒斷魂砂，揚砂、黑煙罩下、無聲出掌、毒砂倒捲","slot":8,"last":9},
-{"chapter":6,"key":"w042","name":"玄元護身罡炁","anchor":"方青雖聽得真切，無奈倏覺","duration":7070,"alt":"方青・玄元護身罡炁，雙煞合圍、心神恍惚、凝神護體、罡炁擋爪","slot":0,"last":1},
-{"chapter":7,"key":"w044","name":"力劈華山","anchor":"胖煞早已不耐，左掌一O「","duration":6690,"alt":"宣丁武・力劈華山，左掌揚起、直劈、掌落右肩、塌肩卸力","slot":0,"last":5},
-{"chapter":7,"key":"w045","name":"巧手拂雲","anchor":"胖煞早已不耐，左掌一O「","duration":6690,"alt":"宣丁武・巧手拂雲，右手蓄力、掌心向天、拂向腰際、兩掌相交","slot":2,"last":5},
-{"chapter":7,"key":"w046","name":"撥浪尋踪","anchor":"方青一塌右肩，右掌由腰際","duration":6610,"alt":"方青・撥浪尋踪，塌肩、橫掃、硬接右拂、斜身卸勁","slot":4,"last":5},
-{"chapter":8,"key":"w049","name":"推窗望月","anchor":"老人應變也是快速，聽風辨","duration":6700,"alt":"刁卓・推窗望月，聽風、疾轉、左掌輕拍、藍影繞後","slot":0,"last":3},
-{"chapter":8,"key":"w050","name":"倒灑天羅","anchor":"刁卓早知有此一著，一招攻","duration":6970,"alt":"刁卓・倒灑天羅，藍影繞背、雙指點穴、反掌罩落、向前掠出","slot":2,"last":3},
-{"chapter":9,"key":"w052","name":"靈雀翻雲","anchor":"他見二人背門而立，身子一","duration":7290,"alt":"方青・靈雀翻雲，匾上藏身、拔身、翻越門楣、落向窗後","slot":0,"last":9},
-{"chapter":9,"key":"w053","name":"搏浪推沙","anchor":"宗保閃身讓過襲來掌勢，右","duration":6640,"alt":"宗保・搏浪推沙，閃掌、翻腕、橫擊腰際、掌勁逼近","slot":2,"last":9},
-{"chapter":9,"key":"w054","name":"橫推五嶽","anchor":"彩衣男子見他身法靈巧，兩","duration":6610,"alt":"范槐・橫推五嶽，後撤、左掌接招、右手成鉤、宗保撤腕","slot":4,"last":9},
-{"chapter":9,"key":"w055","name":"鬼影指法","anchor":"那尖尖十指，弘起千重掌影","duration":7020,"alt":"刁卓・鬼影指法，揚腕、十指箕張、幻影齊襲、白袖翻飛","slot":6,"last":9},
-{"chapter":9,"key":"w056","name":"開天闢地","anchor":"兩拳齊出，「開天闢地」！","duration":6550,"alt":"刁卓・開天闢地，提氣、握拳、雙拳齊出、上下分擊","slot":8,"last":9},
-{"chapter":10,"key":"w043","name":"霹靂五式","anchor":"原來這飛旋的身法，正是方","duration":6990,"alt":"方青・霹靂五式，飛旋、沖霄、頭下腳上、雙臂收攏","slot":0,"last":1},
-{"chapter":11,"key":"w058","name":"傳音入密","anchor":"方青明白她正在以傳音入密","duration":6880,"alt":"公西玉雯・傳音入密，唇動、密語過林、側耳、山下來人","slot":0,"last":13},
-{"chapter":11,"key":"w011","name":"穿雲指","anchor":"雲兒不退反進，纖手一揚，","duration":6500,"alt":"雲兒・穿雲指，揚手迎鞭、指風離手、截斷鞭梢、斷梢飛散","slot":2,"last":13},
-{"chapter":11,"key":"w060","name":"三才掌法","anchor":"雲兒一掌拍落那嶽殘鞭，再","duration":6690,"alt":"雲兒・三才掌法，殘鞭襲來、轉身、拍落殘鞭、回身立定","slot":4,"last":13},
-{"chapter":11,"key":"w061","name":"蒼樵指路","anchor":"身形暴起，一招「蒼樵指路","duration":6700,"alt":"玄鶴・蒼樵指路，身形暴起、寒氣逼人、劍花刺胸、左閃拔笛","slot":6,"last":13},
-{"chapter":11,"key":"w062","name":"流星劃月","anchor":"玄鶴未想道這女娃身手如此","duration":6700,"alt":"玄鶴・流星劃月，劍勢追回、轉劍、攔腰橫截、躍起讓劍","slot":8,"last":13},
-{"chapter":11,"key":"w063","name":"天外飛鴻","anchor":"雲兒也是低低一聲嬌叱，青","duration":6690,"alt":"雲兒・天外飛鴻，騰躍、橫身、反嗑長劍、銀光相接","slot":10,"last":13},
-{"chapter":11,"key":"w064","name":"長虹貫日","anchor":"玄鶴長劍落空，眼看銀芒已","duration":7180,"alt":"玄鶴・長虹貫日，長劍落空、銀笛罩頂、長劍反架、雙方震開","slot":12,"last":13},
-{"chapter":12,"key":"w012","name":"身笛合一","anchor":"半空中：銀光一個弧形，光","duration":6970,"alt":"翠玉・身笛合一，踮足、飛越頭頂、銀笛劃弧、智塵避讓","slot":0,"last":1},
-{"chapter":13,"key":"w013","name":"玄陰毒火指","anchor":"一聲輕响，就在公西玉雯一","duration":7100,"alt":"柏古・玄陰毒火指，蒙面出指、虛空凝勁、翠袖拂過、焦洞留痕","slot":0,"last":7},
-{"chapter":13,"key":"w014","name":"大般若神功","anchor":"魔劍柏古見她翠袖一揚，猛","duration":6890,"alt":"公西玉雯・大般若神功，拂袖、偏轉劍身、柔風重擊、柏古踉蹌","slot":2,"last":7},
-{"chapter":13,"key":"w068","name":"輕身提縱之術","anchor":"他待眾人起身，也攜著雲翠","duration":7070,"alt":"公西玉雯等人・輕身提縱之術，提氣、眾人離地、攜婢飛越、斜出重圍","slot":4,"last":7},
-{"chapter":13,"key":"w067","name":"滅跡化骨水","anchor":"十六具紅漆噴筒同時噴出一","duration":7120,"alt":"血手隊十六人・滅跡化骨水，合圍、噴筒指天、水箭齊發、眾人拔高","slot":6,"last":7},
-{"chapter":14,"key":"w069","name":"空谷傳音","anchor":"這聲音像是來自四方，無從","duration":6700,"alt":"莊中發話者・空谷傳音，聞聲、四方迴響、尋不見人、揚聲相答","slot":0,"last":7},
-{"chapter":14,"key":"w070","name":"八門金鎖陣","anchor":"他這一陣觀察，已經瞧出這","duration":7400,"alt":"翠雲山莊・八門金鎖陣，花徑失路、凝神察看、俯看八門、止步辨陣","slot":2,"last":7},
-{"chapter":14,"key":"w071","name":"玄元護身清煞","anchor":"方青一提真氣，「玄元護身","duration":7020,"alt":"方青・玄元護身清煞，掌風四起、提氣、清煞護體、閃入右叢","slot":4,"last":7},
-{"chapter":14,"key":"w072","name":"攔江截斗","anchor":"老者身子一側，右掌一揚，","duration":6610,"alt":"守關老者・攔江截斗，飛袖逼近、側身揚掌、橫截左袖、震退兩步","slot":6,"last":7},
-{"chapter":15,"key":"w073","name":"浪拍江礁","anchor":"左手食指一嗑青袍人劍身，","duration":6690,"alt":"方青・浪拍江礁，閃到身側、左指嗑劍、右掌攔腰、浪勢迸開","slot":0,"last":15},
-{"chapter":15,"key":"w074","name":"龍尾揮風","anchor":"他聞風辯位，左袖向後一抖","duration":6690,"alt":"方青・龍尾揮風，聽風、左袖後抖、橫掃三劍、劍鋒分開","slot":2,"last":15},
-{"chapter":15,"key":"w076","name":"橫掃千軍","anchor":"他一聲朗叱！滿布「玄元清","duration":6700,"alt":"方青・橫掃千軍，劍氣捲來、左袖蓄勢、流雲橫掃、陣門鬆動","slot":4,"last":15},
-{"chapter":15,"key":"w077","name":"排雲捉月","anchor":"他一聲朗叱！滿布「玄元清","duration":6690,"alt":"方青・排雲捉月，袖雲散開、左掌上揚、三人暴退、向右穿出","slot":6,"last":15},
-{"chapter":15,"key":"w079","name":"護身罡煞","anchor":"他這次旨在窺察陣式奧秘，","duration":6610,"alt":"方青・護身罡煞，劍尖逼近、罡煞護身、游走窺陣、再陷重圍","slot":8,"last":15},
-{"chapter":15,"key":"w078","name":"十天干大陣","anchor":"方青想起雙煞的天風魔影，","duration":7460,"alt":"翠雲山莊十人・十天干大陣，十人合圍、四劍交錯、六掌成牆、陣勢流轉","slot":10,"last":15},
-{"chapter":15,"key":"w080","name":"縛龍手","anchor":"他已暗自盤算，要想脫出天","duration":6450,"alt":"方青・縛龍手，閃過三劍、探臂扣腕、長劍墜地、抖臂摔出","slot":12,"last":15},
-{"chapter":15,"key":"w081","name":"十二地支","anchor":"方青腦際一陣飛旋，這十二","duration":7270,"alt":"翠雲山莊十二人・十二地支，左右分列、落葉無聲、左列齊進、方青迎掌","slot":14,"last":15},
-{"chapter":16,"key":"w018","name":"玉帶纏腰","anchor":"手中拐杖「玉帶纏腰」，攔","duration":6690,"alt":"金姥姥・玉帶纏腰，握杖、擰身、攔腰橫掃、臨身卸勁","slot":0,"last":15},
-{"chapter":16,"key":"w083","name":"笑指南天","anchor":"人隨聲起，那為首長袍中年","duration":6690,"alt":"九宮為首壯漢・笑指南天，跨步、斜劈、劍花暴長、當胸疾點","slot":2,"last":15},
-{"chapter":16,"key":"w084","name":"撥雲劍月","anchor":"青袍人中途變招，一劍點出","duration":6700,"alt":"方青・撥雲劍月，劍尖中變、塌身、短劍上撩、雙劍交鋒","slot":4,"last":15},
-{"chapter":16,"key":"w085","name":"天女散花","anchor":"方青心知無法閃避，一聲龍","duration":7000,"alt":"方青・天女散花，劍花罩身、力貫右臂、赤龍點出、滿天花雨","slot":6,"last":15},
-{"chapter":16,"key":"w019","name":"午夜飄香","anchor":"他這一劍不但貫注了十成的","duration":6960,"alt":"方青・午夜飄香，抖動赤龍、含怒出劍、劍花迎擊、兩劍纏鬥","slot":8,"last":15},
-{"chapter":16,"key":"w086","name":"飄花劍法","anchor":"他這一劍不但貫注了十成的","duration":6690,"alt":"方青・飄花劍法，怒嘯、抖動赤龍、輕劍送香、重勁逼胸","slot":10,"last":15},
-{"chapter":16,"key":"w075","name":"九宮","anchor":"胡玉霞久居「翠雲山莊」，","duration":6830,"alt":"翠雲山莊九人・九宮，九人列陣、八力相連、為首者出劍、合力硬接","slot":12,"last":15},
-{"chapter":16,"key":"w087","name":"接力導引之術","anchor":"胡玉霞久居「翠雲山莊」，","duration":7560,"alt":"九宮八人・接力導引之術，八人連步、內力遞送、匯入一人、劍上相抗","slot":14,"last":15},
-{"chapter":17,"key":"w088","name":"掌分雙劍","anchor":"驀然一聲暴震！聲似雷鳴，","duration":6970,"alt":"歐陽浩・掌分雙劍，右掌護背、左掌轉黑、按向雙劍、兩劍震開","slot":0,"last":3},
-{"chapter":17,"key":"w015","name":"九現雲龍","anchor":"人一落上樹梢，仍是抱著方","duration":6990,"alt":"歐陽浩・九現雲龍，抱人騰起、凌空飛旋、九轉、踏梢疾行","slot":2,"last":3},
-{"chapter":18,"key":"w089","name":"金鈎釣玉","anchor":"因此：待他側身相讓，方青","duration":6720,"alt":"方青・金鈎釣玉，虛招引動、雙指反撩、黑袖纏腕、撤身退開","slot":0,"last":1},
-{"chapter":20,"key":"w091","name":"春風拂柳","anchor":"他心頭一橫，掌演「推窗望","duration":6700,"alt":"宗保・春風拂柳，推窗望月、浪拍江礁、春風拂柳、招中套招","slot":0,"last":3},
-{"chapter":20,"key":"w092","name":"點章門穴","anchor":"宗保右掌一收，左掌改掌為","duration":6610,"alt":"宗保・點章門穴，右脅露空、收右掌、左指點穴、應指而倒","slot":2,"last":3},
-{"chapter":21,"key":"w093","name":"巧佈天羅","anchor":"六柄長劍。","duration":7270,"alt":"方青・巧佈天羅，六劍迫近、雙袖齊動、左袖張網、穿煙而出","slot":0,"last":11},
-{"chapter":21,"key":"w094","name":"巨鍊橫飛","anchor":"六柄長劍。","duration":7210,"alt":"方青・巨鍊橫飛，煙中見劍、兩袖並起、右袖橫飛、穿煙疾行","slot":2,"last":11},
-{"chapter":21,"key":"w095","name":"月移花影","anchor":"他一劍染血，招式並未滯留","duration":6690,"alt":"方青・月移花影，銀虹回旋、劍光暴漲、月移花落、兩人倒地","slot":4,"last":11},
-{"chapter":21,"key":"w017","name":"飛花射影","anchor":"三朵劍花電掣而出，分襲三","duration":6990,"alt":"方青・飛花射影，蓄劍、寒光一閃、三花分射、還劍歸鞘","slot":6,"last":11},
-{"chapter":21,"key":"w096","name":"流星劃月","anchor":"另一個大漢，眼看自己伙伴","duration":6700,"alt":"持單刀大漢・流星劃月，同伴受困、單刀揚起、流星下劈、左肩避刀","slot":8,"last":11},
-{"chapter":21,"key":"w097","name":"玉手彈箏","anchor":"華碧玉塌肩曲腿，側身讓過","duration":6880,"alt":"華碧玉・玉手彈箏，塌肩、曲腿轉身、左掌彈腕、右劍續進","slot":10,"last":11},
-{"chapter":22,"key":"w098","name":"空手奪刃","anchor":"他側身出掌，快如電光石火","duration":6610,"alt":"刁卓・空手奪刃，劍鋒逼近、側身、五指箕張、伸手攫劍","slot":0,"last":9},
-{"chapter":22,"key":"w099","name":"玉帶纏腰","anchor":"但她心高氣傲，方纔被逼退","duration":6690,"alt":"華碧玉・玉帶纏腰，沉腕、左旋、攔腰橫削、劍弧收束","slot":2,"last":9},
-{"chapter":22,"key":"w101","name":"前門拒虎","anchor":"心頭不禁一駭，劍演「前門","duration":6960,"alt":"華碧玉・前門拒虎，掌影圍攻、擰身、右劍封門、左掌同出","slot":4,"last":9},
-{"chapter":22,"key":"w102","name":"花月增輝","anchor":"心頭不禁一駭，劍演「前門","duration":7180,"alt":"華碧玉・花月增輝，千掌逼近、左掌綻開、花月相映、掌穿敵影","slot":6,"last":9},
-{"chapter":22,"key":"w016","name":"無形鬼手","anchor":"這兩掌看似毫無力道、虛無","duration":6610,"alt":"刁卓・無形鬼手，藏鋒、雙掌交錯、掌影迫近、舉劍應對","slot":8,"last":9},
-{"chapter":23,"key":"w103","name":"守神抱一，導氣歸元","anchor":"方青命她：「守神抱一，導","duration":7640,"alt":"方青指導華碧玉・守神抱一，導氣歸元，收心、調息、導氣、歸元","slot":0,"last":1},
-{"chapter":24,"key":"w020","name":"導力傳箋","anchor":"但那紙素箋飄到距他一尺之","duration":7000,"alt":"公西玉雯・導力傳箋，無風開窗、素箋飄入、懸停一尺、入手無力","slot":0,"last":3},
-{"chapter":24,"key":"w104","name":"五行竹陣","anchor":"方青聞言這纔加以注意，果","duration":7210,"alt":"歐陽茂蘭・五行竹陣，轉出茅屋、林間行進、遠望石碑、俯看五行","slot":2,"last":3}
-];
+.ink-orchids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px;justify-items:center}
+.ink-orchids .ink-move{width:100%;max-width:246px}
+.ink-orchids #move-orchid{grid-column:1/-1;width:66%}
+.ink-move button[data-state="loading"]{cursor:progress}
+.ink-move button[data-state="loading"] small{font-weight:bold}
+.ink-move img{background:var(--paper)}
+</style></head><body><div id="progress"></div><header><b>血海沉仇</b><nav><button onclick="home()">首頁・目錄</button><button onclick="toggleTheme()">日／夜</button></nav></header><main><section id="home"><div class="hero"><img class="cover" src="cover.webp" alt="血海沉仇，半戎生著。水墨群山間，持劍俠客立於絕壁。"><div class="cover-nav"><button aria-label="首頁" onclick="home()"><img src="home.png" alt="首頁"></button><button aria-label="章回目錄" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})"><img src="toc.png" alt="章回目錄"></button></div><button class="cover-open" aria-label="開卷閱讀" onclick="openChapter(0)">開卷閱讀 ›</button></div><div class="cover-actions"><button class="primary" onclick="openChapter(0)">開卷閱讀</button><button onclick="resumeReading()">繼續閱讀</button></div><div class="intro"><h2>卷首</h2><p>父親生前留下的武俠小說手稿，經電子化與校對，於此整理保存，供讀者閱讀。</p><p class="note">網站 V1.7・原稿 V1.2 校訂版｜公開現存第一回至第二十四回。原稿未辨識文字及校對標記暫予保留。</p></div><h2>章回目錄</h2><div class="toc" id="toc"></div><p class="note">原著未完，現存手稿止於第二十四回；第七集第十四頁因潮濕難辨，原稿缺文暫予保留，不另續寫。</p></section><article id="reader" class="reader" hidden><div class="tools"><button onclick="home()">返回目錄</button><div><button onclick="font(-2)">字－</button> <button onclick="font(2)">字＋</button></div></div><h2 id="chapterTitle"></h2><div id="body"></div><div class="pager"><button id="prev" onclick="openChapter(current-1)">上一回</button><button onclick="home()">目錄</button><button id="next" onclick="openChapter(current+1)">下一回</button></div></article></main><footer>《血海沉仇》｜半戎生 著・手稿數位典藏・網站 V1.7</footer><script src="chapters.js?v=1.2"></script><script>
+
+const martialScenes=[{"chapter":3,"key":"wind","name":"紫絮飄風","anchor":"方青並不立即還招","alt":"方青旋身避開桑天樑的摺扇，救起屈如風","duration":3440},{"chapter":6,"key":"orchid","name":"蘭花幻影掌","anchor":"華碧玉面對方青，不敢絲毫大意","alt":"華碧玉連施四掌，掌影映月，雙蘭並蒂綻放","duration":7140},{"chapter":7,"key":"thunder","name":"九天雷動","anchor":"「九天雷動！」","alt":"方青幻出九道身影，十八條手臂壓向胖瘦雙煞","duration":6740},{"chapter":6,"key":"whirl","name":"天風魔影","anchor":"二人身形越轉越快，裹起一股激盪氣","alt":"胖瘦雙煞疾旋合圍，方青守在風眼之中","duration":7200},{"chapter":1,"key":"brook","name":"玄元清炁","anchor":"心念一起，右掌微揚，「玄元清炁」","alt":"青兒運勁攝魚，白猿躍起撈魚","duration":7120},{"chapter":6,"key":"cloud","name":"流雲飛袖","anchor":"方青含笑不答，閃身讓過攻來掌指，","alt":"方青右手反扣瘦煞腕脈，左袖掃退胖煞","duration":6150},{"chapter":6,"key":"bamboo","name":"竹影搖紅","anchor":"宗保仍不還手，僅憑著一套「竹影搖","alt":"宗保赤足騰挪，閃避華碧玉連環掌勢","duration":6160},{"chapter":8,"key":"spin","name":"迴旋功","anchor":"他身子 急速的轉動，已無法分辨前","alt":"刁卓急旋，八臂掌影逼開藍子都","duration":6480},{"chapter":8,"key":"shadow","name":"隨形附影","anchor":"他快！藍袍壯漢更快！藍影一閃，人","alt":"藍子都繞至刁卓背後，使他一掌落空","duration":6350},{"chapter":16,"key":"storm","name":"雷雨四合","anchor":"僅見兩隻白袖左右各劃一個半弧，掌","alt":"方青雙袖劃弧，掌風如雨壓向十二地支","duration":6750},{"chapter":1,"key":"w022","name":"吸字訣","anchor":"心念一起，右掌微揚，「玄","alt":"青兒・吸字訣，微揚右掌、勁入溪流、逆流攝魚、水面凝住","duration":6500},{"chapter":1,"key":"w023","name":"千斤墜","anchor":"誰知道這一提氣輕身，與往","alt":"青兒・千斤墜，洞內飛起、弓身避頂、衝向岩緣、雙足沉定","duration":6750},{"chapter":2,"key":"w024","name":"橫掃千軍","anchor":"紀秀霞心頭狂震，身軀向左","alt":"紀秀霞・橫掃千軍，怪人撲來、旋身護子、左掌掃腰、肘臂相截","duration":6970},{"chapter":3,"key":"w025","name":"五陰洗髓手","anchor":"胡玉霞瞟了桑天樑一眼，也","alt":"胡玉霞・五陰洗髓手，逼近傷者、抬臂、指尖將落、喝聲制止","duration":6880},{"chapter":3,"key":"w026","name":"浪裡推舟","anchor":"劍字一落，一招「浪裡推舟","alt":"胡玉霞・浪裡推舟，持劍欺近、直刺、劍勢如浪、白袖盪劍","duration":6640},{"chapter":3,"key":"w027","name":"巧點鴛鴦","anchor":"劍字一落，一招「浪裡推舟","alt":"桑天樑・巧點鴛鴦，扇骨起勢、點肩、扇影交錯、塌肩斜避","duration":6690},{"chapter":4,"key":"w031","name":"雙指奪鞭","anchor":"叱聲甫落，一條銀愰愰的馬","alt":"方青・雙指奪鞭，馬鞭飛至、撤腕、雙指夾鞭、捲腕奪鞭","duration":6690},{"chapter":5,"key":"w032","name":"黑煞手","anchor":"胖煞以「黑煞手」馳名江湖","alt":"宣丁武・黑煞手，蓄力、黑氣湧掌、掌風壓近、雙臂迎擊","duration":6510},{"chapter":5,"key":"w033","name":"蟻語傳音","anchor":"「姑娘：不可造次出手，你","alt":"方青・蟻語傳音，低首、細聲離席、傳至耳畔、退至桌邊","duration":7180},{"chapter":5,"key":"w034","name":"隔物導力","anchor":"就在她心浮氣動，一髮千鈞","alt":"方青・隔物導力，掌勢逼身、桌面傳力、熱力透體、震退胖煞","duration":6970},{"chapter":5,"key":"w035","name":"蛇骨刺","anchor":"驀地：' 方青苦臉一抬，","alt":"秦不為・蛇骨刺，白芒飛出、暗器逼近、指風相撞、墜落地面","duration":6770},{"chapter":5,"key":"w036","name":"五毒斷魂砂","anchor":"話音未落，一蓬黑煙，對準","alt":"秦不為・五毒斷魂砂，揚砂、黑煙罩下、無聲出掌、毒砂倒捲","duration":6890},{"chapter":6,"key":"w042","name":"玄元護身罡炁","anchor":"方青雖聽得真切，無奈倏覺","alt":"方青・玄元護身罡炁，雙煞合圍、心神恍惚、凝神護體、罡炁擋爪","duration":7070},{"chapter":7,"key":"w044","name":"力劈華山","anchor":"胖煞早已不耐，左掌一O「","alt":"宣丁武・力劈華山，左掌揚起、直劈、掌落右肩、塌肩卸力","duration":6690},{"chapter":7,"key":"w045","name":"巧手拂雲","anchor":"胖煞早已不耐，左掌一O「","alt":"宣丁武・巧手拂雲，右手蓄力、掌心向天、拂向腰際、兩掌相交","duration":6690},{"chapter":7,"key":"w046","name":"撥浪尋踪","anchor":"方青一塌右肩，右掌由腰際","alt":"方青・撥浪尋踪，塌肩、橫掃、硬接右拂、斜身卸勁","duration":6610},{"chapter":8,"key":"w049","name":"推窗望月","anchor":"老人應變也是快速，聽風辨","alt":"刁卓・推窗望月，聽風、疾轉、左掌輕拍、藍影繞後","duration":6700},{"chapter":8,"key":"w050","name":"倒灑天羅","anchor":"刁卓早知有此一著，一招攻","alt":"刁卓・倒灑天羅，藍影繞背、雙指點穴、反掌罩落、向前掠出","duration":6970},{"chapter":9,"key":"w052","name":"靈雀翻雲","anchor":"他見二人背門而立，身子一","alt":"方青・靈雀翻雲，匾上藏身、拔身、翻越門楣、落向窗後","duration":7290},{"chapter":9,"key":"w053","name":"搏浪推沙","anchor":"宗保閃身讓過襲來掌勢，右","alt":"宗保・搏浪推沙，閃掌、翻腕、橫擊腰際、掌勁逼近","duration":6640},{"chapter":9,"key":"w054","name":"橫推五嶽","anchor":"彩衣男子見他身法靈巧，兩","alt":"范槐・橫推五嶽，後撤、左掌接招、右手成鉤、宗保撤腕","duration":6610},{"chapter":9,"key":"w055","name":"鬼影指法","anchor":"那尖尖十指，弘起千重掌影","alt":"刁卓・鬼影指法，揚腕、十指箕張、幻影齊襲、白袖翻飛","duration":7020},{"chapter":9,"key":"w056","name":"開天闢地","anchor":"兩拳齊出，「開天闢地」！","alt":"刁卓・開天闢地，提氣、握拳、雙拳齊出、上下分擊","duration":6550},{"chapter":10,"key":"w043","name":"霹靂五式","anchor":"原來這飛旋的身法，正是方","alt":"方青・霹靂五式，飛旋、沖霄、頭下腳上、雙臂收攏","duration":6990},{"chapter":11,"key":"w058","name":"傳音入密","anchor":"方青明白她正在以傳音入密","alt":"公西玉雯・傳音入密，唇動、密語過林、側耳、山下來人","duration":6880},{"chapter":11,"key":"w011","name":"穿雲指","anchor":"雲兒不退反進，纖手一揚，","alt":"雲兒・穿雲指，揚手迎鞭、指風離手、截斷鞭梢、斷梢飛散","duration":6500},{"chapter":11,"key":"w060","name":"三才掌法","anchor":"雲兒一掌拍落那嶽殘鞭，再","alt":"雲兒・三才掌法，殘鞭襲來、轉身、拍落殘鞭、回身立定","duration":6690},{"chapter":11,"key":"w061","name":"蒼樵指路","anchor":"身形暴起，一招「蒼樵指路","alt":"玄鶴・蒼樵指路，身形暴起、寒氣逼人、劍花刺胸、左閃拔笛","duration":6700},{"chapter":11,"key":"w062","name":"流星劃月","anchor":"玄鶴未想道這女娃身手如此","alt":"玄鶴・流星劃月，劍勢追回、轉劍、攔腰橫截、躍起讓劍","duration":6700},{"chapter":11,"key":"w063","name":"天外飛鴻","anchor":"雲兒也是低低一聲嬌叱，青","alt":"雲兒・天外飛鴻，騰躍、橫身、反嗑長劍、銀光相接","duration":6690},{"chapter":11,"key":"w064","name":"長虹貫日","anchor":"玄鶴長劍落空，眼看銀芒已","alt":"玄鶴・長虹貫日，長劍落空、銀笛罩頂、長劍反架、雙方震開","duration":7180},{"chapter":12,"key":"w012","name":"身笛合一","anchor":"半空中：銀光一個弧形，光","alt":"翠玉・身笛合一，踮足、飛越頭頂、銀笛劃弧、智塵避讓","duration":6970},{"chapter":13,"key":"w013","name":"玄陰毒火指","anchor":"一聲輕响，就在公西玉雯一","alt":"柏古・玄陰毒火指，蒙面出指、虛空凝勁、翠袖拂過、焦洞留痕","duration":7100},{"chapter":13,"key":"w014","name":"大般若神功","anchor":"魔劍柏古見她翠袖一揚，猛","alt":"公西玉雯・大般若神功，拂袖、偏轉劍身、柔風重擊、柏古踉蹌","duration":6890},{"chapter":13,"key":"w068","name":"輕身提縱之術","anchor":"他待眾人起身，也攜著雲翠","alt":"公西玉雯等人・輕身提縱之術，提氣、眾人離地、攜婢飛越、斜出重圍","duration":7070},{"chapter":13,"key":"w067","name":"滅跡化骨水","anchor":"十六具紅漆噴筒同時噴出一","alt":"血手隊十六人・滅跡化骨水，合圍、噴筒指天、水箭齊發、眾人拔高","duration":7120},{"chapter":14,"key":"w069","name":"空谷傳音","anchor":"這聲音像是來自四方，無從","alt":"莊中發話者・空谷傳音，聞聲、四方迴響、尋不見人、揚聲相答","duration":6700},{"chapter":14,"key":"w070","name":"八門金鎖陣","anchor":"他這一陣觀察，已經瞧出這","alt":"翠雲山莊・八門金鎖陣，花徑失路、凝神察看、俯看八門、止步辨陣","duration":7400},{"chapter":14,"key":"w071","name":"玄元護身清煞","anchor":"方青一提真氣，「玄元護身","alt":"方青・玄元護身清煞，掌風四起、提氣、清煞護體、閃入右叢","duration":7020},{"chapter":14,"key":"w072","name":"攔江截斗","anchor":"老者身子一側，右掌一揚，","alt":"守關老者・攔江截斗，飛袖逼近、側身揚掌、橫截左袖、震退兩步","duration":6610},{"chapter":15,"key":"w073","name":"浪拍江礁","anchor":"左手食指一嗑青袍人劍身，","alt":"方青・浪拍江礁，閃到身側、左指嗑劍、右掌攔腰、浪勢迸開","duration":6690},{"chapter":15,"key":"w074","name":"龍尾揮風","anchor":"他聞風辯位，左袖向後一抖","alt":"方青・龍尾揮風，聽風、左袖後抖、橫掃三劍、劍鋒分開","duration":6690},{"chapter":15,"key":"w076","name":"橫掃千軍","anchor":"他一聲朗叱！滿布「玄元清","alt":"方青・橫掃千軍，劍氣捲來、左袖蓄勢、流雲橫掃、陣門鬆動","duration":6700},{"chapter":15,"key":"w077","name":"排雲捉月","anchor":"他一聲朗叱！滿布「玄元清","alt":"方青・排雲捉月，袖雲散開、左掌上揚、三人暴退、向右穿出","duration":6690},{"chapter":15,"key":"w079","name":"護身罡煞","anchor":"他這次旨在窺察陣式奧秘，","alt":"方青・護身罡煞，劍尖逼近、罡煞護身、游走窺陣、再陷重圍","duration":6610},{"chapter":15,"key":"w078","name":"十天干大陣","anchor":"方青想起雙煞的天風魔影，","alt":"翠雲山莊十人・十天干大陣，十人合圍、四劍交錯、六掌成牆、陣勢流轉","duration":7460},{"chapter":15,"key":"w080","name":"縛龍手","anchor":"他已暗自盤算，要想脫出天","alt":"方青・縛龍手，閃過三劍、探臂扣腕、長劍墜地、抖臂摔出","duration":6450},{"chapter":15,"key":"w081","name":"十二地支","anchor":"方青腦際一陣飛旋，這十二","alt":"翠雲山莊十二人・十二地支，左右分列、落葉無聲、左列齊進、方青迎掌","duration":7270},{"chapter":16,"key":"w018","name":"玉帶纏腰","anchor":"手中拐杖「玉帶纏腰」，攔","alt":"金姥姥・玉帶纏腰，握杖、擰身、攔腰橫掃、臨身卸勁","duration":6690},{"chapter":16,"key":"w083","name":"笑指南天","anchor":"人隨聲起，那為首長袍中年","alt":"九宮為首壯漢・笑指南天，跨步、斜劈、劍花暴長、當胸疾點","duration":6690},{"chapter":16,"key":"w084","name":"撥雲劍月","anchor":"青袍人中途變招，一劍點出","alt":"方青・撥雲劍月，劍尖中變、塌身、短劍上撩、雙劍交鋒","duration":6700},{"chapter":16,"key":"w085","name":"天女散花","anchor":"方青心知無法閃避，一聲龍","alt":"方青・天女散花，劍花罩身、力貫右臂、赤龍點出、滿天花雨","duration":7000},{"chapter":16,"key":"w019","name":"午夜飄香","anchor":"他這一劍不但貫注了十成的","alt":"方青・午夜飄香，抖動赤龍、含怒出劍、劍花迎擊、兩劍纏鬥","duration":6960},{"chapter":16,"key":"w086","name":"飄花劍法","anchor":"他這一劍不但貫注了十成的","alt":"方青・飄花劍法，怒嘯、抖動赤龍、輕劍送香、重勁逼胸","duration":6690},{"chapter":16,"key":"w075","name":"九宮","anchor":"胡玉霞久居「翠雲山莊」，","alt":"翠雲山莊九人・九宮，九人列陣、八力相連、為首者出劍、合力硬接","duration":6830},{"chapter":16,"key":"w087","name":"接力導引之術","anchor":"胡玉霞久居「翠雲山莊」，","alt":"九宮八人・接力導引之術，八人連步、內力遞送、匯入一人、劍上相抗","duration":7560},{"chapter":17,"key":"w088","name":"掌分雙劍","anchor":"驀然一聲暴震！聲似雷鳴，","alt":"歐陽浩・掌分雙劍，右掌護背、左掌轉黑、按向雙劍、兩劍震開","duration":6970},{"chapter":17,"key":"w015","name":"九現雲龍","anchor":"人一落上樹梢，仍是抱著方","alt":"歐陽浩・九現雲龍，抱人騰起、凌空飛旋、九轉、踏梢疾行","duration":6990},{"chapter":18,"key":"w089","name":"金鈎釣玉","anchor":"因此：待他側身相讓，方青","alt":"方青・金鈎釣玉，虛招引動、雙指反撩、黑袖纏腕、撤身退開","duration":6720},{"chapter":20,"key":"w091","name":"春風拂柳","anchor":"他心頭一橫，掌演「推窗望","alt":"宗保・春風拂柳，推窗望月、浪拍江礁、春風拂柳、招中套招","duration":6700},{"chapter":20,"key":"w092","name":"點章門穴","anchor":"宗保右掌一收，左掌改掌為","alt":"宗保・點章門穴，右脅露空、收右掌、左指點穴、應指而倒","duration":6610},{"chapter":21,"key":"w093","name":"巧佈天羅","anchor":"六柄長劍。","alt":"方青・巧佈天羅，六劍迫近、雙袖齊動、左袖張網、穿煙而出","duration":7270},{"chapter":21,"key":"w094","name":"巨鍊橫飛","anchor":"六柄長劍。","alt":"方青・巨鍊橫飛，煙中見劍、兩袖並起、右袖橫飛、穿煙疾行","duration":7210},{"chapter":21,"key":"w095","name":"月移花影","anchor":"他一劍染血，招式並未滯留","alt":"方青・月移花影，銀虹回旋、劍光暴漲、月移花落、兩人倒地","duration":6690},{"chapter":21,"key":"w017","name":"飛花射影","anchor":"三朵劍花電掣而出，分襲三","alt":"方青・飛花射影，蓄劍、寒光一閃、三花分射、還劍歸鞘","duration":6990},{"chapter":21,"key":"w096","name":"流星劃月","anchor":"另一個大漢，眼看自己伙伴","alt":"持單刀大漢・流星劃月，同伴受困、單刀揚起、流星下劈、左肩避刀","duration":6700},{"chapter":21,"key":"w097","name":"玉手彈箏","anchor":"華碧玉塌肩曲腿，側身讓過","alt":"華碧玉・玉手彈箏，塌肩、曲腿轉身、左掌彈腕、右劍續進","duration":6880},{"chapter":22,"key":"w098","name":"空手奪刃","anchor":"他側身出掌，快如電光石火","alt":"刁卓・空手奪刃，劍鋒逼近、側身、五指箕張、伸手攫劍","duration":6610},{"chapter":22,"key":"w099","name":"玉帶纏腰","anchor":"但她心高氣傲，方纔被逼退","alt":"華碧玉・玉帶纏腰，沉腕、左旋、攔腰橫削、劍弧收束","duration":6690},{"chapter":22,"key":"w101","name":"前門拒虎","anchor":"心頭不禁一駭，劍演「前門","alt":"華碧玉・前門拒虎，掌影圍攻、擰身、右劍封門、左掌同出","duration":6960},{"chapter":22,"key":"w102","name":"花月增輝","anchor":"心頭不禁一駭，劍演「前門","alt":"華碧玉・花月增輝，千掌逼近、左掌綻開、花月相映、掌穿敵影","duration":7180},{"chapter":22,"key":"w016","name":"無形鬼手","anchor":"這兩掌看似毫無力道、虛無","alt":"刁卓・無形鬼手，藏鋒、雙掌交錯、掌影迫近、舉劍應對","duration":6610},{"chapter":23,"key":"w103","name":"守神抱一，導氣歸元","anchor":"方青命她：「守神抱一，導","alt":"方青指導華碧玉・守神抱一，導氣歸元，收心、調息、導氣、歸元","duration":7640},{"chapter":24,"key":"w020","name":"導力傳箋","anchor":"但那紙素箋飄到距他一尺之","alt":"公西玉雯・導力傳箋，無風開窗、素箋飄入、懸停一尺、入手無力","duration":7000},{"chapter":24,"key":"w104","name":"五行竹陣","anchor":"方青聞言這纔加以注意，果","alt":"歐陽茂蘭・五行竹陣，轉出茅屋、林間行進、遠望石碑、俯看五行","duration":7210},{"chapter":16,"key":"w082","name":"陰陽兩合，天地交泰","anchor":"十二地支此時也在繞地疾走","alt":"十二地支迎戰方青・陰陽兩合，天地交泰","duration":15300},{"chapter":1,"key":"w021","name":"護身罡氣","anchor":"笑聲未落，青兒揚腕就是一","alt":"焦子玉接青兒兩掌・護身罡氣","duration":6690},{"chapter":3,"key":"w028","name":"風起雲湧","anchor":"地面上：扇劍驟分，胡玉霞","alt":"方青對胡玉霞、桑天樑・風起雲湧","duration":6730},{"chapter":20,"key":"w029","name":"閃電拳","anchor":"他人稱「閃電拳」，拳上功","alt":"屈如風對宗保・閃電拳","duration":5400},{"chapter":6,"key":"w037","name":"一聲住手","anchor":"他這一聲吼叱，是灌注內力","alt":"方青喝止華碧玉、宗保・一聲住手","duration":6680},{"chapter":7,"key":"w047","name":"雲龍現爪","anchor":"在空中，縮腿躬身，頭下腳","alt":"方青對胖瘦雙煞・雲龍現爪","duration":6660},{"chapter":8,"key":"w048","name":"無聲碎桌","anchor":"酒桌已成破碎，滿地盤杯狼","alt":"刁卓對藍子都・無聲碎桌","duration":6690},{"chapter":10,"key":"w057","name":"大羅神音","anchor":"他踏屋奔馳，瞬息已出西門","alt":"公西玉雯引方青，歐陽浩聽笛・大羅神音","duration":6680},{"chapter":12,"key":"w066","name":"凌空虛渡","anchor":"他身法快得驚人，身起！恍","alt":"歐陽浩下山・凌空虛渡","duration":6790},{"chapter":18,"key":"w090","name":"硬受一掌","anchor":"他身形一穩，拋了手中長鞭","alt":"程虎對宗保・硬受一掌","duration":6680},{"chapter":22,"key":"w100","name":"後發先至","anchor":"華碧玉未料到他會來得如此","alt":"刁卓對華碧玉・後發先至","duration":6680},{"chapter":6,"key":"w038","name":"含苞待放","anchor":"華碧玉面對方青，不敢絲毫","alt":"華碧玉對方青・含苞待放","duration":6680},{"chapter":6,"key":"w039","name":"午夜飄香","anchor":"華碧玉面對方青，不敢絲毫","alt":"華碧玉對方青・午夜飄香","duration":6790},{"chapter":6,"key":"w040","name":"花月增輝","anchor":"華碧玉面對方青，不敢絲毫","alt":"華碧玉對方青・花月增輝","duration":6690},{"chapter":6,"key":"w041","name":"花開並蒂","anchor":"華碧玉面對方青，不敢絲毫","alt":"華碧玉對方青・花開並蒂","duration":6790}];
 let clearScene=()=>{};
 function mountScene(chapter){
   const paragraphs=Array.from($('body').querySelectorAll('p'));
@@ -214,7 +64,7 @@ function mountScene(chapter){
   }
   for(const [p,group] of groups){
     const row=group.length>1?document.createElement('div'):null;
-    if(row){row.className='ink-pair';p.after(row);cleanup.push(()=>row.remove())}
+    if(row){row.className=group.length>2?'ink-pair ink-orchids':'ink-pair';p.after(row);cleanup.push(()=>row.remove())}
     for(const scene of group)cleanup.push(attachScene(scene,p,row));
   }
   clearScene=()=>{for(const dispose of cleanup)dispose();clearScene=()=>{}};
@@ -223,12 +73,10 @@ function attachScene(scene,paragraph,row){
   const figure=document.createElement('figure');
   figure.className='ink-move';
   figure.id='move-'+scene.key;
-  figure.innerHTML='<button type="button"><img width="312" height="312" loading="lazy"><span class="caption"><b></b><small aria-live="polite"></small></span></button>';
+  figure.innerHTML='<button type="button"><img width="312" height="312" loading="lazy" decoding="async"><span class="caption"><b></b><small aria-live="polite"></small></span></button>';
   const button=figure.querySelector('button'),img=figure.querySelector('img'),label=figure.querySelector('small');
   figure.querySelector('b').textContent=scene.name;
-  const src='ink-'+scene.key, atlas=scene.slot!=null, poster=atlas?'ink-ch'+scene.chapter+'.webp':src+'-still.gif';
-  function position(offset){if(atlas)img.style.objectPosition=((scene.slot+offset)*100/scene.last)+'% center'}
-  position(0);
+  const src='ink7-'+scene.key, poster=src+'-p.webp';
   img.src=poster;
   img.alt=scene.alt;
   function state(mode,message){
@@ -237,48 +85,90 @@ function attachScene(scene,paragraph,row){
     button.setAttribute('aria-label',scene.name+'，'+message);
   }
   state('ready','▷ 點圖演武');
-  let timer,url,blob,controller;
+  let timer,url,blob,controller,pending,run=0;
   function reset(){
     clearTimeout(timer);
-    if(controller)controller.abort();
     img.onload=img.onerror=null;
     if(url)URL.revokeObjectURL(url);
     url=null;
   }
-  function failed(){
-    reset();blob=null;position(0);img.src=poster;
-    state('error','重新載入');
+  function load(priority){
+    if(blob)return Promise.resolve(blob);
+    if(pending){if(controller?.signal.aborted)return pending.catch(()=>load(priority));return pending;}
+    controller=new AbortController();
+    pending=fetch(src+'.webp',{signal:controller.signal,priority}).then(r=>{
+      if(!r.ok)throw Error('WebP '+r.status);
+      return r.blob()
+    }).then(b=>blob=b).finally(()=>{pending=null;controller=null});
+    return pending;
   }
+  function failed(){
+    reset();blob=null;img.src=poster;
+    state('error','點圖重試');
+  }
+  function cancelWarm(){
+    if(button.dataset.state==='ready')controller?.abort();
+  }
+  function warm(){
+    if(!pending&&!blob&&button.dataset.state==='ready')load('low').catch(()=>{});
+  }
+  button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!navigator.connection?.saveData)warm()});
+  button.addEventListener('focus',()=>{if(button.matches(':focus-visible')&&!navigator.connection?.saveData)warm()});
   button.onclick=async()=>{
     if(button.dataset.state==='loading')return;
     reset();
+    const id=++run;
     state('loading','載入中…');
-    controller=new AbortController();
     try{
-      if(!blob){
-        const res=await fetch(src+'.gif',{signal:controller.signal});
-        if(!res.ok)throw Error('GIF '+res.status);
-        blob=await res.blob();
-      }
-      if(!figure.isConnected)return;
-      url=URL.createObjectURL(blob);
+      const bytes=await load('high');
+      if(id!==run||!figure.isConnected)return;
+      url=URL.createObjectURL(bytes);
       img.loading='eager';
       img.onerror=failed;
       img.onload=()=>{
         state('playing','演武中');
         img.onload=null;
-        const end=new Image();
-        end.src=atlas?poster:src+'-end.gif';
-        timer=setTimeout(()=>{
-          if(end.complete && end.naturalWidth){img.onerror=null;position(1);img.src=end.src}
-          state('finished','↻ 點圖重播');
-        },scene.duration+120);
+        // WebP plays once and keeps its own final frame.
+        timer=setTimeout(()=>state('finished','↻ 點圖重播'),scene.duration+120);
       };
       img.src=url;
-    }catch(e){if(e.name!=='AbortError')failed()}
+    }catch(e){if(id===run)failed()}
   };
   if(row)row.append(figure);else paragraph.after(figure);
-  return ()=>{reset();button.onclick=null;blob=null;figure.remove()};
+  const stop=observeInk(figure,warm,cancelWarm);
+  return ()=>{run++;stop();controller?.abort();reset();button.onclick=null;blob=null;figure.remove()};
 }
+// Warm a single nearby illustration only after the reader pauses.
+const inkCandidates=new Map();
+let inkTimer,inkTarget;
+function scheduleInk(){
+  clearTimeout(inkTimer);
+  inkTimer=setTimeout(()=>{
+    if(document.hidden)return;
+    let best,score=Infinity;
+    for(const [el,item] of inkCandidates){
+      const box=el.getBoundingClientRect();
+      if(box.bottom<0||box.top>innerHeight+200)continue;
+      const dist=Math.abs((box.bottom+box.top)/2-innerHeight*.55);
+      if(dist<score){score=dist;best=item}
+    }
+    if(best!==inkTarget){inkTarget?.cancel();inkTarget=best}
+    best?.warm();
+  },450)
+}
+function observeInk(el,warm,cancel){
+  const net=navigator.connection;
+  if(!window.IntersectionObserver||net?.saveData||/2g|3g/.test(net?.effectiveType))return ()=>{};
+  const item={warm,cancel};
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.at(-1).isIntersecting)inkCandidates.set(el,item);
+    else inkCandidates.delete(el);
+    scheduleInk()
+  },{rootMargin:'0px 0px 200px'});
+  observer.observe(el);
+  return ()=>{observer.disconnect();inkCandidates.delete(el);if(inkTarget===item)inkTarget=null}
+}
+addEventListener('scroll',scheduleInk,{passive:true});
+document.addEventListener('visibilitychange',scheduleInk);
 
 let current=-1,size=21;const $=id=>document.getElementById(id);function get(k){try{return localStorage.getItem(k)}catch{return null}}function set(k,v){try{localStorage.setItem(k,v)}catch{}}CHAPTERS.forEach((c,i)=>{let b=document.createElement('button');b.textContent=c.title;let s=document.createElement('small');s.textContent='開卷閱讀';b.append(s);b.onclick=()=>openChapter(i);$('toc').append(b)});function render(i,y=0){if(!CHAPTERS[i])return;clearScene();current=i;$('home').hidden=true;$('reader').hidden=false;$('chapterTitle').textContent=CHAPTERS[i].title;$('body').replaceChildren(...CHAPTERS[i].body.map(t=>{let p=document.createElement('p');p.textContent=t;return p}));mountScene(i+1);$('prev').disabled=i===0;$('next').disabled=i===CHAPTERS.length-1;set('xuehai-chapter',i);window.scrollTo(0,y)}function openChapter(i){if(!CHAPTERS[i])return;location.hash='chapter-'+(i+1);render(i)}function home(){clearScene();current=-1;location.hash='home';$('home').hidden=false;$('reader').hidden=true;window.scrollTo(0,0)}function resumeReading(){let i=Number(get('xuehai-chapter')||0),y=Number(get('xuehai-scroll')||0);location.hash='chapter-'+(i+1);render(i,y)}function font(d){size=Math.max(16,Math.min(34,size+d));document.documentElement.style.setProperty('--size',size+'px');set('xuehai-size',size)}function toggleTheme(){document.body.classList.toggle('dark');set('xuehai-theme',document.body.classList.contains('dark')?'dark':'light')}function route(){let m=location.hash.match(/^#chapter-(\d+)(?:-([a-z0-9-]+))?$/);if(m&&CHAPTERS[+m[1]-1]){if(current!==+m[1]-1)render(+m[1]-1);if(m[2]&&martialScenes.some(s=>s.chapter===+m[1]&&s.key===m[2]))$('move-'+m[2])?.scrollIntoView({block:'center'})}else if(current!==-1)home()}window.addEventListener('hashchange',route);window.addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?scrollY/max*100:0)+'%';if(current>=0)set('xuehai-scroll',scrollY)});size=Number(get('xuehai-size'))||21;font(0);if(get('xuehai-theme')==='dark')document.body.classList.add('dark');route();</script></body></html>
